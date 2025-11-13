@@ -174,3 +174,121 @@ document.addEventListener('DOMContentLoaded', () => {
 // ===== Export for Module Usage =====
 export { viewResume, downloadResume, closeModal };
 
+// Theme switching functionality
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all theme buttons
+    const themeButtons = document.querySelectorAll('.theme-btn');
+    
+    // Add click event to each theme button
+    themeButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const theme = this.getAttribute('data-theme');
+            
+            // Remove all theme classes from body
+            document.body.className = '';
+            
+            // Add the selected theme class
+            if (theme !== 'default') {
+                document.body.classList.add(`theme-${theme}`);
+            }
+            
+            // Update active button
+            themeButtons.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Save theme preference to localStorage
+            localStorage.setItem('portfolio-theme', theme);
+        });
+    });
+    
+    // Load saved theme from localStorage
+    const savedTheme = localStorage.getItem('portfolio-theme');
+    if (savedTheme) {
+        // Remove all theme classes first
+        document.body.className = '';
+        
+        // Add saved theme
+        if (savedTheme !== 'default') {
+            document.body.classList.add(`theme-${savedTheme}`);
+        }
+        
+        // Update active button
+        themeButtons.forEach(b => {
+            b.classList.remove('active');
+            if (b.getAttribute('data-theme') === savedTheme) {
+                b.classList.add('active');
+            }
+        });
+    }
+});
+// Simple theme switching
+document.addEventListener('DOMContentLoaded', function() {
+    const themeButtons = document.querySelectorAll('.theme-btn');
+    
+    themeButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const theme = this.getAttribute('data-theme');
+            
+            // Reset body classes and add selected theme
+            document.body.className = theme === 'default' ? '' : `theme-${theme}`;
+            
+            // Update active states
+            themeButtons.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Save to localStorage
+            localStorage.setItem('portfolio-theme', theme);
+        });
+    });
+    
+    // Load saved theme
+    const savedTheme = localStorage.getItem('portfolio-theme');
+    if (savedTheme) {
+        document.body.className = savedTheme === 'default' ? '' : `theme-${savedTheme}`;
+        document.querySelector(`[data-theme="${savedTheme}"]`).classList.add('active');
+    }
+});
+// Debug version with console logs
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Theme script loaded');
+    
+    const themeButtons = document.querySelectorAll('.theme-btn');
+    console.log('Found theme buttons:', themeButtons.length);
+    
+    themeButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const theme = this.getAttribute('data-theme');
+            console.log('Theme clicked:', theme);
+            
+            // Clear all theme classes
+            document.body.className = '';
+            console.log('Body classes cleared');
+            
+            // Add selected theme
+            if (theme !== 'default') {
+                document.body.classList.add(`theme-${theme}`);
+                console.log('Added theme class:', `theme-${theme}`);
+            }
+            
+            // Update active states
+            themeButtons.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Save preference
+            localStorage.setItem('portfolio-theme', theme);
+            console.log('Theme saved to localStorage:', theme);
+        });
+    });
+    
+    // Load saved theme
+    const savedTheme = localStorage.getItem('portfolio-theme');
+    if (savedTheme) {
+        console.log('Loading saved theme:', savedTheme);
+        document.body.className = savedTheme === 'default' ? '' : `theme-${savedTheme}`;
+        const activeBtn = document.querySelector(`[data-theme="${savedTheme}"]`);
+        if (activeBtn) {
+            activeBtn.classList.add('active');
+        }
+    }
+});
+

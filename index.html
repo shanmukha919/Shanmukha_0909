@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shanmukha Potturi | Full Stack Developer</title>
-    <meta name="description" content="Portfolio of Shanmukha Potturi, a Full Stack Developer specializing in modern web technologies.">
-    <meta name="keywords" content="web developer, full stack, javascript, react, portfolio">
+    <title>Shanmukha Potturi | Frontend Developer</title>
+    <meta name="description" content="Portfolio of Shanmukha Potturi, a frontend Developer specializing in modern web technologies.">
+    <meta name="keywords" content="isometric engineering drawing, full stack, javascript, react, portfolio">
     
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
@@ -21,6 +21,7 @@
     <!-- Loading Animation -->
     <div class="loader">
         <div class="loader-circle"></div>
+    
         <div class="loader-text">Loading Shanmukha Portfolio...!</div>
     </div>
 
@@ -29,31 +30,37 @@
     <div class="cursor-follower"></div>
 
     <!-- Header -->
-    <header class="header">
-        <div class="container">
-            <a href="#" class="logo">Welcome to my World<span>...!</span></a>
+<header class="header">
+    <div class="container">
+        <a href="#" class="logo">Welcome to my World<span>...!</span></a>
+        <div class="menu-toggle" id="menu-toggle">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
 
-            <div class="menu-toggle" id="menu-toggle">
-                <div class="bar"></div>
-                <div class="bar"></div>
-                <div class="bar"></div>
-            </div>
+        <nav class="navbar" id="header-nav">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#skills" class="nav-link">Skills</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+    </div>
+</header>
 
-            <nav class="navbar" id="navbar">
-                <a href="#home" class="nav-link active">Home</a>
-                <a href="#about" class="nav-link">About</a>
-                <a href="#skills" class="nav-link">Skills</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#contact" class="nav-link">Contact</a>
-            </nav>
+             <!-- <div class="theme-selector">
+        <div class="theme-btn theme-default" data-theme="default"></div>
+        <div class="theme-btn theme-blue-btn" data-theme="blue"></div>
+        <div class="theme-btn theme-green-btn" data-theme="green"></div>
+        <div class="theme-btn theme-rose-btn" data-theme="rose"></div>
+        <div class="theme-btn theme-amber-btn" data-theme="amber"></div>
+    </div> -->
 
-            <div class="theme-toggle" id="theme-toggle">
-                <i class="fas fa-moon"></i>
-            </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
+    <!-- Home Section -->
     <section class="hero" id="home">
         <div class="container">
             <div class="hero-content">
@@ -61,7 +68,7 @@
                     Hi, I'm <span class="highlight">Shanmukha Potturi</span>
                 </h1>
                 <div class="text-animate">
-                    <h3>Full Stack Developer</h3>
+                    <h3>Frontend Developer</h3>
                 </div>
                 <p class="hero-description">A passionate developer specializing in modern web technologies. 
                     I create efficient, scalable, and user-friendly solutions to solve real-world problems.
@@ -89,6 +96,7 @@
 </a>
 
 
+
                 </div>
             </div>
 
@@ -104,6 +112,8 @@
             </div>
         </div>
     </section>
+    
+    
 
     <!-- About Section -->
     <section class="about" id="about">
@@ -119,7 +129,7 @@
                 </div>
 
                 <div class="about-info">
-                    <h3>Full Stack Developer</h3>
+                    <!-- <h3>Full Stack Developer</h3> -->
                     <div class="about-text">
                         <p>
                             My journey began at TVS Brakes India PVT LMT Company and has evolved into a passion for 
@@ -182,12 +192,11 @@
                     </div>
 
                    <div class="action-buttons">
-        <button class="btn btn-primary" onclick="viewResume()">
-            <i class="fas fa-file-alt"></i> View Resume
-        </button>
-        <button class="btn btn-outline" onclick="downloadResume()">
-            <i class="fas fa-download"></i> Download CV
-        </button>
+        <div class="btn-container">
+  <a href="assets/resume.pdf" target="_blank" class="btn">📄 View Resume</a>
+  <a href="assets/resume.pdf" download class="btn">⬇️ Download Resume</a>
+</div>
+
     </div>
 
     <script>
@@ -204,7 +213,7 @@
         }
     </script>
 
-            <!-- Experience & Education Tabs -->
+             Experience & Education Tabs 
             <div class="tabs-section">
                 <div class="tabs-header">
                     <button class="tab-btn active" data-tab="experience">Experience</button>
@@ -218,9 +227,9 @@
                             <div class="education-logo">
                                 <img src="assets/images/tvs.jpeg" alt="TVS Brakes Logo">
                             </div>
-                            <div class="education-content">
+                            <div class="experience-info">
                                 <h3>T.V.S Brakes India PVT LMT</h3>
-                                <span class="grade">JTE - Grade</span>
+                                <span class="grade">JTT  - Grade</span>
                                 <span class="location">Naidupeta, Andhra Pradesh</span>
                                 <span class="duration">2021 - 2024</span>
                             </div>
@@ -568,9 +577,9 @@
 </head>
 
 <body>
-  <!-- Resume Section -->
+  <!-- Resume Section
   <section id="resume" class="resume-section">
-    <div class="resume-container">
+     <div class="resume-container"
       <h2>My Resume</h2>
       <p>View or download my latest resume 👇</p>
       <div class="resume-buttons">
@@ -582,10 +591,12 @@
         </button>
       </div>
     </div>
-  </section>
+  </section> -->
 
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
   <script type="module" src="scripts/main.js"></script>
 </body>
 </html>
+
+
